@@ -40,7 +40,7 @@ void normalize(NORM_FORM nf) {
         sci.SetTargetRange(left, right);
         const std::wstring text = toWide(sci.TargetText(), CP_UTF8);
         const int sl = static_cast<int>(text.length());
-        const int tl = NormalizeString(nf, text.data(), sl, 0, 0);
+        const int tl = 2 * NormalizeString(nf, text.data(), sl, 0, 0);
         if (tl <= 0) continue;
         std::wstring norm(tl, 0);
         const int nl = NormalizeString(nf, text.data(), sl, norm.data(), tl);
