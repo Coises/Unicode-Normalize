@@ -32,6 +32,7 @@ void normalize(NORM_FORM nf) {
             L"Unicode Normalize", MB_ICONERROR);
         return;
     }
+    sci.BeginUndoAction();
     for (int i = 0; i < n; ++i) {
         const Scintilla::Position left  = wholeFile ? 0 : sci.SelectionNStart(i);
         const Scintilla::Position right = wholeFile ? sci.Length() : sci.SelectionNEnd(i);
@@ -60,12 +61,14 @@ void normalize(NORM_FORM nf) {
                 msg += L"The reason is not known.";
             }
             if (!wholeFile) sci.SetSel(left, right);
+            sci.EndUndoAction();
             MessageBoxW(plugin.nppData._nppHandle, msg.data(), L"Unicode Normalize", MB_ICONERROR);
             return;
         }
         norm.resize(nl);
         sci.ReplaceTarget(fromWide(norm, CP_UTF8));
     }
+    sci.EndUndoAction();
 }
 
 void normalizeC () { normalize(NormalizationC ); }
