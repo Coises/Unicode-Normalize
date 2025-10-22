@@ -24,6 +24,7 @@ void normalizeC();
 void normalizeD();
 void normalizeKC();
 void normalizeKD();
+void showAllNormalizationForms();
 void showAboutDialog();
 
 
@@ -38,12 +39,14 @@ void showAboutDialog();
 //     0 or default shortcut key (menu accelerator) specified as the address of an NPP::ShortcutKey structure
 
 FuncItem menuDefinition[] = {
-    { L"NFC (canonical composition)"       , []() {plugin.cmd(normalizeC        );}, 0, false, 0},
-    { L"NFD (canonical decomposition)"     , []() {plugin.cmd(normalizeD        );}, 0, false, 0},
-    { L"NFKC (compatibility composition)"  , []() {plugin.cmd(normalizeKC       );}, 0, false, 0},
-    { L"NFKD (compatibility decomposition)", []() {plugin.cmd(normalizeKD       );}, 0, false, 0},
-    { 0                                    , 0                                     , 0, false, 0},
-    { L"About..."                          , []() {plugin.cmd(showAboutDialog   );}, 0, false, 0}
+    { L"NFC (canonical composition)"       , []() {plugin.cmd(normalizeC               );}, 0, false, 0},
+    { L"NFD (canonical decomposition)"     , []() {plugin.cmd(normalizeD               );}, 0, false, 0},
+    { L"NFKC (compatibility composition)"  , []() {plugin.cmd(normalizeKC              );}, 0, false, 0},
+    { L"NFKD (compatibility decomposition)", []() {plugin.cmd(normalizeKD              );}, 0, false, 0},
+    { 0                                    , 0                                            , 0, false, 0},
+    { L"Show All Normalization Forms"      , []() {plugin.cmd(showAllNormalizationForms);}, 0, false, 0},
+    { 0                                    , 0                                            , 0, false, 0},
+    { L"About..."                          , []() {plugin.cmd(showAboutDialog          );}, 0, false, 0}
 };
 
 
